@@ -49,7 +49,8 @@ h1{margin:4px 0 10px;font-size:1.9rem;color:#c8102e;letter-spacing:.5px}
 .rules ol{margin:0;padding-left:20px;display:grid;gap:3px}
 .conf{position:fixed;top:-30px;font-size:22px;pointer-events:none;animation:conf 2.4s ease-in forwards}
 @keyframes conf{to{transform:translate(var(--d,0),110vh) rotate(540deg)}}
-details{margin-top:12px}summary{cursor:pointer;font-weight:700;color:#c8102e}
+.hint{margin:16px 0 0;font-weight:700;color:#c8102e}
+.reveal{margin-top:110vh;padding-top:18px;border-top:2px dashed #eadfce}
 `;
 
   const TRUCK = `<svg viewBox="0 0 240 124" width="150" aria-hidden="true">
@@ -86,7 +87,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:700;color:#c8102e}
       c.style.setProperty('--d',(Math.random()*120-60)+'px');document.body.appendChild(c);
       (function(el){setTimeout(function(){el.remove();},3200);})(c);}}
   gift.addEventListener('click',open);btn.addEventListener('click',open);hideBtn.addEventListener('click',close);
-  document.getElementById('js-zone').hidden=false;document.getElementById('fallback').hidden=true;
+  document.getElementById('js-zone').hidden=false;document.getElementById('fallback').hidden=true;document.getElementById('fallback-hint').hidden=true;
 })();`;
 
   /* d : { giver, receiver, title, budget, dateLabel, note } */
@@ -126,10 +127,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:700;color:#c8102e}
       </div>
     </div>
   </div>
-  <details id="fallback"><summary>Appuie ici pour découvrir ta mission</summary>
-    <p class="label">Ta mission : gâter</p>
-    <p class="target">${esc(d.receiver)}</p>
-  </details>
+  <p class="hint" id="fallback-hint">⬇️ Fais défiler tout en bas pour découvrir ta mission ⬇️</p>
 
   ${infos.length ? `<ul class="infos">${infos.join('')}</ul>` : ''}
 
@@ -140,6 +138,12 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:700;color:#c8102e}
       <li>Écris le prénom de la personne tirée sur ton cadeau (pas le tien !).</li>
       <li>Dépose-le discrètement sur la table le jour J.</li>
     </ol>
+  </div>
+
+  <div class="reveal" id="fallback">
+    <p class="label">Ta mission : gâter</p>
+    <p class="target">${esc(d.receiver)}</p>
+    <p class="label">🎅 Chut, c'est un secret !</p>
   </div>
 </main>
 <script>${SCRIPT}</script>
