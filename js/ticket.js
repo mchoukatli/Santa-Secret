@@ -86,7 +86,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:700;color:#c8102e}
       c.style.setProperty('--d',(Math.random()*120-60)+'px');document.body.appendChild(c);
       (function(el){setTimeout(function(){el.remove();},3200);})(c);}}
   gift.addEventListener('click',open);btn.addEventListener('click',open);hideBtn.addEventListener('click',close);
-  document.getElementById('js-zone').hidden=false;
+  document.getElementById('js-zone').hidden=false;document.getElementById('fallback').hidden=true;
 })();`;
 
   /* d : { giver, receiver, title, budget, dateLabel, note } */
@@ -126,11 +126,10 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:700;color:#c8102e}
       </div>
     </div>
   </div>
-  <noscript>
-    <details><summary>Appuie ici pour découvrir ta mission</summary>
-      <p class="target">${esc(d.receiver)}</p>
-    </details>
-  </noscript>
+  <details id="fallback"><summary>Appuie ici pour découvrir ta mission</summary>
+    <p class="label">Ta mission : gâter</p>
+    <p class="target">${esc(d.receiver)}</p>
+  </details>
 
   ${infos.length ? `<ul class="infos">${infos.join('')}</ul>` : ''}
 
